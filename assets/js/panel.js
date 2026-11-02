@@ -111,31 +111,20 @@
     el('ocount').textContent = cases + ' cases · ' + Math.ceil(cases / PER_PALLET) + ' pallets';
     return {total: total, cases: cases, over: lines.some(function(l){ return l.u + l.q > l.pr; })};
   }
-  function clearMsg(){ el('oplaced').textContent = ''; }
   body.addEventListener('input', function(e){
     var i = e.target.dataset.i; if (i == null) return;
     var n = parseInt(e.target.value, 10); lines[i].q = isNaN(n) || n < 0 ? 0 : n;
-    update(); clearMsg();
+    update();
   });
   body.addEventListener('change', function(e){   // tidy what the field shows once the user leaves it
     var i = e.target.dataset.i; if (i != null) e.target.value = lines[i].q;
   });
   el('resetorder').addEventListener('click', function(){
     USUAL.forEach(function(l, i){ lines[i].q = l.q; body.querySelector('input[data-i="'+i+'"]').value = l.q; });
-    update(); clearMsg();
-  });
-  el('placeorder').addEventListener('click', function(){
-    var s = update();
-    el('oplaced').textContent = !s.cases ? 'Add at least one case to place an order.'
-      : s.over ? 'Some lines go over your promised quantity. We will confirm the extra cases by 12:00 or call you.'
-      : 'Order 48131 placed. Confirmation sent to orders@loughfoods.example.';
+    update();
   });
   update();
-  // final action → concept-site modal, in addition to the inline message
-  el('placeorder').addEventListener('click', function(){
-    var s = update();
-    if (s.cases) Bawn.modal.open(el('placeorder'), 'this would send your order of '+s.cases+' cases ('+money(s.total)+') to the orders desk and email you a confirmation.');
-  });
+  // Place order is the flow's final action: it stays on the page, faded, and does nothing (aria-disabled in the markup)
   // promised bars fill when the card comes into view (they start empty until then)
   var fresh = rows.map(function(r){ return r.querySelector('.pbar .t i'); }), widths = fresh.map(function(b){ return b.style.width; });
   fresh.forEach(function(b){ b.style.width = '0'; });

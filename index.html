@@ -26,10 +26,15 @@
     </div>
   </div>
   <div class="hero-media" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg" tabindex="-1">
-      <source src="assets/video/hero.mp4" type="video/mp4">
-      <source src="assets/video/hero.webm" type="video/webm">
-    </video>
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg" tabindex="-1"></video>
+    <script>
+      /* phones get a still frame instead of the film: the video is dropped before it loads anything */
+      (function(v){
+        if (matchMedia('(max-width:760px)').matches) { v.remove(); return; }
+        v.innerHTML = '<source src="assets/video/hero.mp4" type="video/mp4"><source src="assets/video/hero.webm" type="video/webm">';
+      })(document.currentScript.previousElementSibling);
+    </script>
+    <picture class="hero-still"><source media="(max-width:760px)" srcset="assets/img/hero-still.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="432" height="720"></picture>
     <div class="scanlines"></div>
     <div class="edge-fade"></div>
   </div>

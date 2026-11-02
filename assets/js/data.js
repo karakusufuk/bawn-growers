@@ -24,8 +24,5 @@
       + '<h3>'+esc(p.name)+'</h3><div class="meta"><span>'+p.packs.map(function(k){return k[0]}).join(' · ')+'</span><span class="tnum">from '+euro(p.packs[0][1])+'</span></div></a>';
   }
 
-  // where "See how it works" in the concept-site modal points (single place to change)
-  var CASE_STUDY_URL = 'https://ufuk.ie/work/bawn';
-
-  window.Bawn = {CASE_STUDY_URL:CASE_STUDY_URL, NOW:NOW, PRODUCTS:PRODUCTS, product:product, euro:euro, esc:esc, card:card};
+  window.Bawn = {NOW:NOW, PRODUCTS:PRODUCTS, product:product, euro:euro, esc:esc, card:card};
 })();

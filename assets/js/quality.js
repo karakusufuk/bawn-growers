@@ -8,6 +8,9 @@
   };
   var LIMIT = 4, TOP = 16;                        // °C: product limit after chilling, top of the chart scale
   var W = 600, H = 132, L = 38, R = 12, PT = 14, PB = 14;   // chart box inside the viewBox
+  // on a phone the chart is drawn in a narrower box, so its labels stay at their real size instead of shrinking with the svg
+  var phone = window.matchMedia('(max-width:760px)'), last = null;
+  function size(){ W = phone.matches ? 340 : 600; H = phone.matches ? 150 : 132; el('tempsvg').setAttribute('viewBox', '0 0 '+W+' '+H); }
   var el = function(id){ return document.getElementById(id); };
   var yOf = function(v){ return PT + (1 - v / TOP) * (H - PT - PB); };
   var xOf = function(i, n){ return L + i / Math.max(10, n - 1) * (W - L - R); };   // 11 readings span the full width; fewer readings stop short
@@ -19,6 +22,7 @@
     }).join('');
   }
   function chart(t){
+    last = t;
     var pts = t.map(function(v, i){ return [xOf(i, t.length), yOf(v)]; }), y4 = yOf(LIMIT);
     el('tempsvg').innerHTML = grid()
       + '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y4+'" y2="'+y4+'" stroke="#c48a2c" stroke-dasharray="4 5" stroke-width="1.2"/>'
@@ -32,16 +36,18 @@
     if (!r) {
       rows.innerHTML = '<div class="jrow none"><b>No batch found</b><span>Check the code on the case label. It starts with BG and has two groups of numbers.</span></div>';
       bars.forEach(function(b){ b.style.setProperty('--w', '0%'); });
-      el('tempsvg').innerHTML = grid(); el('tempmax').textContent = '';
+      last = null; el('tempsvg').innerHTML = grid(); el('tempmax').textContent = '';
       return;
     }
     bars.forEach(function(b, i){ b.style.setProperty('--w', i < r.stage ? '100%' : '0%'); });
     rows.innerHTML = [['Harvested', r.room+' · '+r.h], ['Packed', r.p], ['Dispatched', r.d], ['Delivered', r.r]]
-      .map(function(x){ return '<div class="jrow"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join('');
+      .map(function(x, i){ return '<div class="jrow'+(i < r.stage ? ' done' : '')+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join('');
     chart(r.t);
     var after = r.t.slice(3);
     el('tempmax').textContent = after.length ? 'Max after chilling '+Math.max.apply(null, after).toFixed(1)+' °C' : 'Chilling';
   }
+  size();
+  phone.addEventListener('change', function(){ size(); if (last) chart(last); else el('tempsvg').innerHTML = grid(); });
   el('traceform').addEventListener('submit', function(e){ e.preventDefault(); trace(el('batch').value); });
   trace(el('batch').value);
 })();

@@ -27,7 +27,7 @@
     <div class="phello">
       <div>
         <span class="eyebrow">Lough Foods Distribution · Ballymount DC</span>
-        <h1>Good morning, Aoife</h1>
+        <h1>Good morning, Muireann</h1>
         <p>Monday 26 October is a bank holiday. Your DC is closed, the farm is picking as normal.</p>
       </div>
       <span class="chip"><i></i>Week 45 is 86% promised. Book extra volume early.</span>
@@ -76,9 +76,8 @@
         </table>
         <div class="tot">
           <span class="count" id="ocount"></span>
-          <div class="right"><b class="tnum" id="ototal"></b><button class="btn dark" type="button" id="placeorder">Place order</button></div>
+          <div class="right"><b class="tnum" id="ototal"></b><button class="btn dark" type="button" id="placeorder" aria-disabled="true">Place order</button></div>
         </div>
-        <p class="warnline" id="oplaced" aria-live="polite"></p>
       </div>
 
       <div class="card c7">
@@ -91,7 +90,7 @@
       </div>
 
       <div class="card c12">
-        <div class="chead"><div><h2>Your delivery profile</h2><p class="sub">Used for every date we calculate.</p></div><button class="btn line" type="button" id="editprofile">Edit profile</button></div>
+        <div class="chead"><div><h2>Your delivery profile</h2><p class="sub">Used for every date we calculate.</p></div><button class="btn line" type="button" id="editprofile" aria-disabled="true">Edit profile</button></div>
         <div class="profile">
           <div><b>Receiving window</b><ul class="tnum"><li>Mon to Sat, 04:00 to 08:00</li><li>Dock 6, chilled bay</li><li>Booked slot 04:30</li></ul></div>
           <div><b>Closed days</b><ul class="tnum"><li>Sundays</li><li>Mon 26 Oct, October bank holiday</li><li>Fri 25 and Sat 26 Dec</li><li>Fri 1 Jan</li></ul></div>
@@ -106,9 +105,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/schedule.js"></script>
 <script src="assets/js/reveal.js"></script>
-<script src="assets/js/modal.js"></script>
 <script src="assets/js/panel.js"></script>
-<script>document.getElementById("editprofile").addEventListener("click",function(e){Bawn.modal.open(e.currentTarget,"you could change your receiving window, closed days and delivery address here, and every date on this page would follow.")})</script>
 <script>BawnLayout.footer()</script>
 </body>
 </html>
