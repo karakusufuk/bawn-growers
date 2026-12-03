@@ -13,11 +13,11 @@
     + '<a class="btn" href="panel.html">Customer login</a></nav>'
     + '</div></header>';
   var footer = '<footer class="site"><div class="wrap"><div class="grid">'
-    + '<div class="flogo"><img src="assets/logo/mark-beige.svg" alt="Bawn Growers" width="43" height="56"><p>Fresh and specialty mushrooms from Bawn, Co. Monaghan, for retail and foodservice distribution.</p></div>'
+    + '<div class="flogo"><img src="assets/logo/mark-beige.svg" alt="Bawn Growers" width="43" height="56"><p>Fresh and specialty mushrooms from Dublin 0, for retail and foodservice distribution.</p></div>'
     + '<div><p class="fh">Range</p><ul><li><a href="products.html#white">Classics</a></li><li><a href="products.html#king">Specialty</a></li><li><a href="products.html#packaging">Packaging</a></li></ul></div>'
     + '<div><p class="fh">Company</p><ul><li><a href="farm.html">The farm</a></li><li><a href="quality.html">Quality</a></li><li><a href="customers.html">Who we supply</a></li></ul></div>'
     + '<div><p class="fh">Trade</p><ul><li><a href="panel.html">Customer login</a></li><li><a href="contact.html">Open an account</a></li><li><a href="contact.html">Contact</a></li></ul></div>'
-    + '</div><div class="base"><span>© 2026 Bawn Growers Ltd</span><span class="tnum">Orders desk 01 234 5214</span></div><div class="demo"><span>Portfolio demo, not a real business.</span><span>Designed by Ufuk Karakuş</span></div></div></footer>';
+    + '</div><div class="base"><span>© 2026 Bawn Growers Ltd</span><span class="tnum">Orders desk 11111111</span></div><div class="demo"><span>Portfolio demo, not a real business.</span><span>Designed by Ufuk Karakuş</span></div></div></footer>';
   document.currentScript.insertAdjacentHTML('beforebegin', skip + header);
   // phone menu (the button only shows below 760px): opens and closes on the first tap, closes on a link, Esc or a tap outside
   var hd = document.querySelector('header.site'), mb = hd.querySelector('.menu-btn'), mn = hd.querySelector('.mnav');
